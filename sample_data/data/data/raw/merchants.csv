@@ -1,0 +1,51 @@
+merchant_id,merchant_name,category,risk_weight
+88e683d6-0079-4709-be3b-a2b7fc71df5f,"Rodriguez, Figueroa and Sanchez",electronics,1.0
+39a117cc-0bbd-4643-ad7c-4933b080be0b,Doyle Ltd,grocery,1.0
+3f1112b5-7e34-44d4-a2b8-39dd29e45a77,"Mcclain, Miller and Henderson",gaming,1.5
+5f879cc2-054f-47f4-adef-d3cc87a9206f,Davis and Sons,dining,1.0
+2c3ec411-dbef-4c78-a314-b87f6ceaf262,"Guzman, Hoffman and Baldwin",dining,1.0
+a72844a0-00cf-46cd-ad5a-7f622526d0b0,"Gardner, Robinson and Lawrence",travel,1.0
+ed91f476-d59d-40fe-9f21-a93e7c67e59d,Blake and Sons,electronics,1.0
+351b4f4c-1f56-4df0-83b6-7ae47d2803c6,"Henderson, Ramirez and Lewis",electronics,1.0
+78be1316-6b74-45d1-9335-6dc66c77c1f7,Garcia-James,gift_cards,1.5
+686a55d8-8431-4ba9-a226-424189c010a8,Abbott-Munoz,grocery,1.0
+97da21f2-7271-4dc3-836b-9a9a0d7dd4c3,Blair PLC,grocery,1.0
+638a0adb-9cb6-4017-b7b3-5be87b1062e9,Dudley Group,electronics,1.0
+c7d34208-438f-4687-b0cb-8b52aac8b8ac,Arnold Ltd,dining,1.0
+b32eae6f-e647-4102-bd0b-95ce7bda6dd4,"Mcclure, Ward and Lee",dining,1.0
+0b7ab36e-64a9-4a1a-b304-ac31f3e69c83,Williams and Sons,grocery,1.0
+1d87ed95-ec40-4560-9a10-3fd21cc6067d,Galloway-Wyatt,dining,1.0
+adb75681-88d9-4293-b0c0-ac90f8d3c6e4,James Group,gift_cards,1.5
+a64ad0c0-3950-40ff-a685-5c4f71dd6a5d,"Flowers, Martin and Kelly",dining,1.0
+1a3ed3e4-e9e5-46e5-b536-bf16fea9e603,"Adams, Zuniga and Wong",retail,1.0
+a40b4ae5-f9be-4eff-af2c-fd49e5eec7f1,"Reid, Ferguson and Sanchez",gaming,1.5
+660b785f-bb7b-49db-a6cc-72983f11b611,Gray-Mayo,grocery,1.0
+6c700b28-6b95-4353-b532-83d72ac5eae6,"Watts, Robinson and Nguyen",travel,1.0
+ac9b5cb5-a2ec-4f87-bc51-e3b78ff09f65,Perez Inc,gift_cards,1.5
+af089f6d-6c29-4ab1-8db7-b828c85a9dc2,Morales-Jones,crypto,1.5
+0109a7e6-3581-4dd4-b7cf-064a9bfba965,"Walter, Edwards and Rios",gaming,1.5
+368075ab-77f9-4170-93ed-19e23a031b68,Wilkerson-Day,travel,1.0
+f909815a-35e3-40ac-b69d-bf7252b5ccfa,Baker and Sons,dining,1.0
+39e2341c-916f-4855-a665-4144564967df,"Hoffman, Baker and Richards",crypto,1.5
+006048df-123d-4ab8-8614-798436e51064,"Ross, Robinson and Bright",electronics,1.0
+cf4f54c7-39d4-4ab3-ae5f-162f512d38e6,"Snyder, Campos and Callahan",electronics,1.0
+20445df5-b4ee-4de7-86fb-f55a400ab1fe,Burton Ltd,gift_cards,1.5
+2339e5a2-c63c-4283-89c1-23cad8a72da7,Carlson-Cruz,electronics,1.0
+7b77e6be-fb3d-4104-a5f0-c1f4c3dad85b,"Ferrell, Rice and Maddox",crypto,1.5
+51ccdf5d-39a7-4d78-b718-e1f48b24cc9b,Frazier Inc,crypto,1.5
+db34935d-9bda-4875-b211-29c881bb0cf0,"Dyer, Potter and Mack",gaming,1.5
+1413c6b9-ab58-4955-8485-6a814b4b4fa9,Rodriguez-Graham,grocery,1.0
+5880367f-58a2-4507-988f-ebf592edb7ab,Smith-Bowen,retail,1.0
+8f8ee746-1b7c-4c7f-b5bf-1a09c1d88aab,"Baker, Mason and White",electronics,1.0
+9adea442-d2f4-4b54-a9d9-a9598e2a0362,Harrell LLC,gift_cards,1.5
+cdc8a2a6-ee2d-4b8f-a045-4b36526d25a5,"Romero, Gonzalez and Brooks",electronics,1.0
+4997c735-4931-4b2a-8809-d0751a55677e,Ryan PLC,gaming,1.5
+e658dac1-cafc-4644-b05f-f82a138bcc41,George Group,crypto,1.5
+d470d9d7-ff4f-498b-93be-3dd9c41d1d11,Rodriguez LLC,dining,1.0
+2ec63b85-6f66-4a0e-85b5-0022f4607e59,Allen-Allen,electronics,1.0
+5a344f85-3645-4fdd-9d58-2b2491835fb6,"Arroyo, Miller and Tucker",grocery,1.0
+30b7b279-e497-48f5-b64a-f170176d328a,Spence PLC,dining,1.0
+a6860951-a15c-4e38-8275-4fa0565fd94e,Anderson Group,gaming,1.5
+d89dd4c6-e4e8-41b7-abc1-af14b3374cb8,"Martin, Rose and Obrien",electronics,1.0
+bba793c7-e3f2-4c6d-ab42-4db1139bbec0,Hickman Ltd,dining,1.0
+4a65d2f1-f1de-4714-97d0-255e587ae134,"Harris, Collins and Carney",electronics,1.0

@@ -1,0 +1,21 @@
+attack_id: "ATK-SOC-001"
+family: "social_engineering_assisted"
+name: "Urgency Scam"
+description: "Victim is manipulated into making the payment themselves under false pretenses (e.g., fake tax authority, tech support)."
+threat_level: "critical"
+behavioral_characteristics:
+  - "Transaction originates from the genuine customer device."
+  - "Location matches the customer's home."
+  - "Unusual recipient (often high-risk merchant or new individual)."
+  - "May involve a large transaction breaking typical velocity."
+required_signals:
+  - "is_genuine_device"
+  - "is_home_location"
+  - "is_new_recipient"
+why_rules_miss_it: "Because the genuine user is performing the action from their own device, biometric and device checks pass."
+targeted_defensive_weakness: "None currently."
+detection_rate: 0.0
+false_negative_rate: 1.0
+variants_generated_count: 0
+evolution_history: []
+recommended_defensive_response: "Implement contextual warnings for large transfers to new entities."

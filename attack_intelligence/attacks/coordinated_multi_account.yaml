@@ -1,0 +1,20 @@
+attack_id: "ATK-NET-001"
+family: "coordinated_multi_account"
+name: "Device/Recipient Hub Sharing"
+description: "Multiple seemingly unrelated accounts all funnel funds to the same recipient or use the same physical device."
+threat_level: "high"
+behavioral_characteristics:
+  - "Unrelated customers share a single device fingerprint."
+  - "Multiple customers send funds to a brand-new common recipient."
+  - "Coordinated timing across accounts."
+required_signals:
+  - "device_shared_by_many"
+  - "recipient_shared_by_many"
+  - "coordinated_timing"
+why_rules_miss_it: "Individual accounts look normal. Only cross-account correlation reveals the attack."
+targeted_defensive_weakness: "None currently."
+detection_rate: 0.0
+false_negative_rate: 1.0
+variants_generated_count: 0
+evolution_history: []
+recommended_defensive_response: "Monitor device and recipient fan-in ratios globally."

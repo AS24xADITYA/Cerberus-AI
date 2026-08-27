@@ -1,0 +1,20 @@
+attack_id: "ATK-VEL-001"
+family: "velocity_burst"
+name: "Card Testing / Micro-Burst"
+description: "Attacker attempts many small transactions in a very short time window to test stolen credentials."
+threat_level: "medium"
+behavioral_characteristics:
+  - "High volume of transactions within minutes."
+  - "Amounts are often very small (e.g., $1.00)."
+  - "Multiple different merchants targeted rapidly."
+required_signals:
+  - "txn_count_last_1h_high"
+  - "amount_very_small"
+  - "multiple_merchants_short_window"
+why_rules_miss_it: "If velocity thresholds are set too high (e.g., 50 txns/day), a burst of 10 txns in 5 minutes might bypass it."
+targeted_defensive_weakness: "None currently."
+detection_rate: 0.0
+false_negative_rate: 1.0
+variants_generated_count: 0
+evolution_history: []
+recommended_defensive_response: "Enforce strict short-window (5 min, 10 min) velocity checks."

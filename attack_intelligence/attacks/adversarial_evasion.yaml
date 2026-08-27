@@ -1,0 +1,20 @@
+attack_id: "ATK-ADV-001"
+family: "adversarial_evasion"
+name: "Boundary Probing"
+description: "Attacker iteratively adjusts features (like amount) until the risk score drops just below the threshold."
+threat_level: "critical"
+behavioral_characteristics:
+  - "Series of declined transactions followed by an approved one."
+  - "Amounts are slightly nudged downwards in each attempt."
+  - "Signals sit precisely at the edge of normal bounds."
+required_signals:
+  - "prior_declines_recent"
+  - "amount_nudging"
+  - "borderline_risk_score"
+why_rules_miss_it: "By definition, this attack optimizes itself to bypass whatever static rules or model boundaries exist."
+targeted_defensive_weakness: "None currently."
+detection_rate: 0.0
+false_negative_rate: 1.0
+variants_generated_count: 0
+evolution_history: []
+recommended_defensive_response: "Implement robust anomaly detection (Isolation Forest) alongside the main classifier."

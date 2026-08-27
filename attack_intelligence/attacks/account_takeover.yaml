@@ -1,0 +1,22 @@
+attack_id: "ATK-ATO-001"
+family: "account_takeover"
+name: "Standard Account Takeover"
+description: "Attacker gains access to an existing account and attempts to extract funds using an unrecognized device and location."
+threat_level: "high"
+behavioral_characteristics:
+  - "Sudden login from new device/IP."
+  - "Location shift significantly far from baseline."
+  - "Immediate transfer of funds to a new recipient."
+  - "Higher than average transaction amount."
+required_signals:
+  - "is_new_device"
+  - "distance_from_home"
+  - "is_new_recipient"
+  - "amount_z_score"
+why_rules_miss_it: "If the attacker stays just under hard rule limits and spaces out logins, it looks like a customer traveling."
+targeted_defensive_weakness: "None currently."
+detection_rate: 0.0
+false_negative_rate: 1.0
+variants_generated_count: 0
+evolution_history: []
+recommended_defensive_response: "Implement step-up authentication on new device + new recipient combinations."

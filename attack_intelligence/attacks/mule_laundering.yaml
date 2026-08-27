@@ -1,0 +1,20 @@
+attack_id: "ATK-MUL-001"
+family: "mule_laundering"
+name: "Layered Pass-Through"
+description: "Funds move rapidly through a network of mule accounts, often splitting amounts just below reporting thresholds."
+threat_level: "high"
+behavioral_characteristics:
+  - "Account receives funds and immediately sends them out."
+  - "Amounts are often round numbers or just below 10k."
+  - "High ratio of transfer volume to standing balance."
+required_signals:
+  - "rapid_in_out_velocity"
+  - "amount_near_threshold"
+  - "recipient_is_mule_hub"
+why_rules_miss_it: "Viewed in isolation, a single $9,500 transfer doesn't break limits. The pattern is structural, not transactional."
+targeted_defensive_weakness: "None currently."
+detection_rate: 0.0
+false_negative_rate: 1.0
+variants_generated_count: 0
+evolution_history: []
+recommended_defensive_response: "Use graph-based features to detect rapid pass-through chains."

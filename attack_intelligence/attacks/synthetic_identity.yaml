@@ -1,0 +1,20 @@
+attack_id: "ATK-SYN-001"
+family: "synthetic_identity"
+name: "Clean-Slate Synthetic Identity"
+description: "Attacker creates a brand new identity with no prior history, slowly ages the account with small normal transactions, then busts out."
+threat_level: "medium"
+behavioral_characteristics:
+  - "New account with no historical baseline."
+  - "Initial low-volume activity suddenly escalating."
+  - "Perfectly consistent behavior that looks 'too clean'."
+required_signals:
+  - "is_new_account"
+  - "no_historical_baseline"
+  - "sudden_amount_increase"
+why_rules_miss_it: "Rules often whitelist low-value transactions, allowing the identity to age and gain trust."
+targeted_defensive_weakness: "None currently."
+detection_rate: 0.0
+false_negative_rate: 1.0
+variants_generated_count: 0
+evolution_history: []
+recommended_defensive_response: "Monitor velocity of change in transaction volume for new accounts."

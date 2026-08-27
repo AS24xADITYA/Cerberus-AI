@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerberus | AI Defense Lab</title>
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar glass-panel">
+        <div class="sidebar-header">
+            <img src="/logo.png" alt="Cerberus Logo" class="logo-icon">
+            <h2>Cerberus Lab</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" data-view="dashboard" class="active">📊 System Dashboard</a></li>
+            <li><a href="#" data-view="intelligence">🧠 Attack Intelligence</a></li>
+            <li><a href="#" data-view="redteam">🎯 Red Team Lab</a></li>
+            <li><a href="#" data-view="blueteam">🛡️ Blue Team Detection</a></li>
+            <li><a href="#" data-view="feedback">📈 Feedback & Eval</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- View: Dashboard -->
+        <section id="view-dashboard" class="view active">
+            <div class="header">
+                <h1>System Dashboard</h1>
+                <p class="subtext">Current Iteration Status: <span class="status-pill status-live">● System is online and monitoring</span></p>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-card glass-panel hover-lift">
+                    <span class="metric-label">Total Transactions</span>
+                    <h2 class="metric-value" id="dash-total">--</h2>
+                </div>
+                <div class="metric-card glass-panel hover-lift">
+                    <span class="metric-label">Legitimate</span>
+                    <h2 class="metric-value text-green" id="dash-legit">--</h2>
+                </div>
+                <div class="metric-card glass-panel hover-lift">
+                    <span class="metric-label">Fraudulent</span>
+                    <h2 class="metric-value text-red" id="dash-fraud">--</h2>
+                </div>
+                <div class="metric-card glass-panel hover-lift">
+                    <span class="metric-label">False Positive Rate</span>
+                    <h2 class="metric-value" id="dash-fpr">--</h2>
+                </div>
+            </div>
+            
+            <div class="charts-grid mt-2">
+                <div class="glass-panel p-2">
+                    <h3>Traffic Distribution</h3>
+                    <div class="progress-container">
+                        <div class="progress-bar-stack" id="traffic-distribution"></div>
+                    </div>
+                    <div class="legend">
+                        <span class="legend-item"><span class="dot bg-green"></span> Legitimate (<span id="dash-legit-pct">--</span>%)</span>
+                        <span class="legend-item"><span class="dot bg-red"></span> Fraudulent (<span id="dash-fraud-pct">--</span>%)</span>
+                    </div>
+                </div>
+                <div class="glass-panel p-2">
+                    <h3>Global Detection Performance</h3>
+                    <div class="metric-row">
+                        <span class="metric-label">Precision</span>
+                        <span class="metric-value small" id="dash-precision">--</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar bg-blue" id="progress-precision" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="metric-row mt-1">
+                        <span class="metric-label">Recall</span>
+                        <span class="metric-value small" id="dash-recall">--</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar bg-blue" id="progress-recall" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Attack Intelligence -->
+        <section id="view-intelligence" class="view">
+            <div class="header">
+                <h1>Attack Intelligence</h1>
+                <p class="subtext">Browse the canonical fraud topologies known to the system.</p>
+            </div>
+            <div id="intelligence-list" class="kb-list">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- View: Red Team Lab -->
+        <section id="view-redteam" class="view">
+            <div class="header">
+                <h1>Red Team Lab</h1>
+                <p class="subtext">Stimulate the defense system by synthesizing new attack variants.</p>
+            </div>
+            <div class="glass-panel p-2 controls-panel">
+                <div class="form-group">
+                    <label>Select Attack Family</label>
+                    <select id="rt-family" class="input-glass">
+                        <option value="All">All</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Attack Intensity (0.0 = subtle, 1.0 = obvious): <span id="rt-intensity-val">0.5</span></label>
+                    <input type="range" id="rt-intensity" class="range-glass" min="0" max="1" step="0.1" value="0.5">
+                </div>
+                <div class="form-group">
+                    <label>Transaction Count</label>
+                    <input type="number" id="rt-count" class="input-glass" min="10" max="500" value="50">
+                </div>
+                <button id="btn-generate-attacks" class="btn-primary hover-glow mt-1">🚀 Launch Attack Simulation</button>
+            </div>
+            
+            <div id="rt-results" class="glass-panel p-2 mt-2 hidden">
+                <h3>Simulation Results</h3>
+                <p id="rt-success-msg" class="text-green"></p>
+                <div id="rt-chart" class="simple-bar-chart mt-1"></div>
+            </div>
+        </section>
+
+        <!-- View: Blue Team Detection -->
+        <section id="view-blueteam" class="view">
+            <div class="header">
+                <h1>Blue Team Detection Lab</h1>
+                <p class="subtext">Inspect flagged transactions, model confidence, and GenAI-driven explainability.</p>
+            </div>
+            
+            <div class="glass-panel p-2">
+                <label>Inspect Suspicious Transaction:</label>
+                <select id="bt-tx-select" class="input-glass mt-1"></select>
+            </div>
+            
+            <div id="bt-tx-details" class="charts-grid mt-2 hidden">
+                <div class="glass-panel p-2 center-content">
+                    <h3>ML Risk Assessment</h3>
+                    <h1 class="huge-score" id="bt-score">-- / 100</h1>
+                    <div class="status-pill big-pill" id="bt-decision">UNKNOWN</div>
+                    
+                    <div class="progress-container mt-1 w-100">
+                        <div class="progress-bar" id="bt-score-bar" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="tx-info mt-1">
+                        <p><strong>Topology:</strong> <span id="bt-topology">--</span></p>
+                        <p><strong>Amount:</strong> <span id="bt-amount">--</span></p>
+                    </div>
+                </div>
+                
+                <div class="glass-panel p-2">
+                    <h3>🤖 GenAI Analyst Report</h3>
+                    <div class="narrative-box glass-panel-inner mt-1" id="bt-narrative">
+                        No AI narrative available for this transaction.
+                    </div>
+                    
+                    <h3 class="mt-2">Top ML Feature Contributions</h3>
+                    <div id="bt-features-chart" class="simple-bar-chart mt-1">
+                        <!-- Dynamic bars -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Feedback & Eval -->
+        <section id="view-feedback" class="view">
+            <div class="header">
+                <h1>Model Evaluation & Feedback Loop</h1>
+                <p class="subtext" id="fb-current-model">Current Model: --</p>
+            </div>
+            
+            <div class="action-bar mb-2">
+                <button id="btn-retrain" class="btn-primary hover-glow">🔄 Trigger Adversarial Retraining</button>
+                <p id="fb-success-msg" class="text-green mt-1 hidden"></p>
+            </div>
+            
+            <div class="glass-panel p-2">
+                <h3>Adversarial Retraining Impact</h3>
+                <div id="fb-impact-chart" class="group-bar-chart mt-2">
+                    <!-- Dynamic comparison bars -->
+                </div>
+                <div class="legend center-align mt-1">
+                    <span class="legend-item"><span class="dot bg-blue"></span> Initial Model</span>
+                    <span class="legend-item"><span class="dot bg-amber"></span> Adversarially Hardened</span>
+                </div>
+            </div>
+            
+            <div class="glass-panel p-2 mt-2">
+                <h3>Per-Family Defense Efficacy</h3>
+                <div id="fb-family-chart" class="simple-bar-chart mt-2">
+                    <!-- Dynamic bars -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script src="/app.js"></script>
+</body>
+</html>

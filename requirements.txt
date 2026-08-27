@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+pandas
+numpy
+scikit-learn
+faker
+networkx
+streamlit
+pydantic
+python-docx
+pytest
+joblib
+pyyaml
+matplotlib
+groq
+python-dotenv

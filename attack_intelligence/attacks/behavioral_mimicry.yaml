@@ -1,0 +1,21 @@
+attack_id: "ATK-BEH-001"
+family: "behavioral_mimicry"
+name: "Baseline Mimicry"
+description: "Attacker attempts to perfectly match the customer's typical spending patterns (device, amount, time) but alters one subtle variable like the recipient."
+threat_level: "high"
+behavioral_characteristics:
+  - "Amounts are well within the typical range."
+  - "Time of day matches historical active hours."
+  - "Device fingerprint may be spoofed or matches the user's."
+  - "Only the recipient or subtle merchant category is anomalous."
+required_signals:
+  - "amount_z_score_normal"
+  - "is_active_hours"
+  - "is_new_recipient"
+why_rules_miss_it: "Hard rules look for large deviations. Mimicry intentionally stays under the radar."
+targeted_defensive_weakness: "None currently."
+detection_rate: 0.0
+false_negative_rate: 1.0
+variants_generated_count: 0
+evolution_history: []
+recommended_defensive_response: "Require additional verification for new recipients even if amount is typical."
