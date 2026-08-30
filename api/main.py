@@ -69,11 +69,11 @@ def generate_attacks(req: GenerateRequest):
 def get_transactions(limit: int = 100):
     db = get_db()
     # We want fraud transactions that have risk scores for the blue team lab
-    df = db.get_transactions(limit=limit*5) # Fetch more to ensure we get fraud
+    df = db.get_transactions(limit=limit, fraud_only=True)
     if df.empty:
         return []
-    fraud_df = df[df['label_ground_truth'] == 'fraud']
-    return fraud_df.head(limit).to_dict('records')
+
+    return df.to_dict('records')
 
 @app.get("/api/transactions/{transaction_id}")
 def get_transaction(transaction_id: str):

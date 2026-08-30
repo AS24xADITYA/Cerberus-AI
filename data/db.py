@@ -132,9 +132,20 @@ class Database:
                 "latest_fpr": latest_run[3] if latest_run else 0.0
             }
 
-    def get_transactions(self, limit=100):
+    def get_transactions(self, limit=100, fraud_only=False):
         with self._get_conn() as conn:
-            return pd.read_sql_query("SELECT * FROM transactions WHERE risk_score IS NOT NULL ORDER BY timestamp DESC LIMIT ?", conn, params=(limit,))
+            query = """
+                SELECT *
+                FROM transactions
+                WHERE risk_score IS NOT NULL
+            """
+
+            if fraud_only:
+                query += " AND label_ground_truth = 'fraud'"
+
+            query += " ORDER BY timestamp DESC LIMIT ?"
+
+            return pd.read_sql_query(query, conn, params=(limit,))
             
     def get_transaction_by_id(self, tx_id):
         with self._get_conn() as conn:
